@@ -1,0 +1,5 @@
+{
+  "name": "Conexão Event Builder",
+  "description": "A React-based landing page builder for Conexão events with real-time editing and configuration.",
+  "requestFramePermissions": []
+}
