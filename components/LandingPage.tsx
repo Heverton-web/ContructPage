@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useConfig } from '../ConfigContext';
 import { Calendar, MapPin, ArrowRight, CheckCircle, ChevronDown, Clock, MessageSquare, Phone } from 'lucide-react';
+import { sanitizeUrl } from '../utils/security';
 import { FAQ_ITEMS } from '../constants';
 
 // Reusable Styles (mapping to CSS variables set in Context)
@@ -86,7 +87,7 @@ export const LandingPage: React.FC = () => {
                             {[config.links.nav1, config.links.nav2, config.links.nav3].map((link, idx) => (
                                 <a 
                                     key={idx} 
-                                    href={link.url} 
+                                    href={sanitizeUrl(link.url)}
                                     target={link.isExternal ? '_blank' : '_self'}
                                     rel={link.isExternal ? 'noopener noreferrer' : undefined}
                                     className="text-gray-600 hover:text-gray-800 transition-colors"
@@ -95,7 +96,7 @@ export const LandingPage: React.FC = () => {
                                 </a>
                             ))}
                             <a 
-                                href={config.links.navCta.url} 
+                                href={sanitizeUrl(config.links.navCta.url)}
                                 target={config.links.navCta.isExternal ? '_blank' : '_self'}
                                 rel={config.links.navCta.isExternal ? 'noopener noreferrer' : undefined}
                                 className="px-6 py-2 text-white rounded-full font-medium hover:opacity-90 transition-opacity" 
@@ -149,7 +150,7 @@ export const LandingPage: React.FC = () => {
                     </div>
 
                     <a 
-                        href={config.links.heroCta.url} 
+                        href={sanitizeUrl(config.links.heroCta.url)}
                         target={config.links.heroCta.isExternal ? '_blank' : '_self'}
                         rel={config.links.heroCta.isExternal ? 'noopener noreferrer' : undefined}
                         className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-lg text-white hover:opacity-90 transition-all shadow-2xl hover:-translate-y-1" 
