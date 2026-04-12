@@ -16,6 +16,8 @@ const styles = {
     }
 };
 
+const EVENT_DATE = new Date('2026-01-30T18:00:00').getTime();
+
 export const LandingPage: React.FC = () => {
     const { config } = useConfig();
     const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -24,10 +26,8 @@ export const LandingPage: React.FC = () => {
 
     useEffect(() => {
         const calculateTimeLeft = () => {
-             // Assuming Jan 30, 2026 for demo purposes, but ideally this is also configurable
-            const eventDate = new Date('2026-01-30T18:00:00').getTime();
             const now = new Date().getTime();
-            const distance = eventDate - now;
+            const distance = EVENT_DATE - now;
 
             if (distance > 0) {
                 setTimeLeft({
