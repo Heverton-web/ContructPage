@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useConfig } from '../ConfigContext';
-import { X, ChevronDown, Check, AlertTriangle, Upload, Trash, Code, Palette, Image as ImageIcon, Layout, Box, Globe, Settings, Menu, FileText, Plus, GripVertical, Link as LinkIcon, ExternalLink, Columns, Maximize } from 'lucide-react';
+import { X, ChevronDown, Upload, Trash, Code, Palette, Image as ImageIcon, Layout, Box, Globe, Settings, FileText, Plus, Link as LinkIcon, ExternalLink, Columns, Maximize } from 'lucide-react';
 import { SiteColors, FormField, LinkConfig } from '../types';
 
 const SECTIONS = [
